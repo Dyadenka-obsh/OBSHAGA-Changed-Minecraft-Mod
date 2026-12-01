@@ -1,0 +1,28 @@
+package net.ltxprogrammer.changed.client.renderer;
+
+import net.ltxprogrammer.changed.Changed;
+import net.ltxprogrammer.changed.client.renderer.layers.CustomEyesLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.GasMaskLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.LatexParticlesLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.TransfurCapeLayer;
+import net.ltxprogrammer.changed.client.renderer.model.LatexSnowLeopardMaleModel;
+import net.ltxprogrammer.changed.client.renderer.model.armor.ArmorLatexMaleCatModel;
+import net.ltxprogrammer.changed.entity.beast.LatexSnowLeopardMale;
+import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.resources.ResourceLocation;
+
+public class LatexSnowLeopardMaleRenderer extends AdvancedHumanoidRenderer<LatexSnowLeopardMale, LatexSnowLeopardMaleModel> {
+   public static final ResourceLocation DEFAULT_SKIN_LOCATION = Changed.modResource("textures/latex_snow_leopard_male.png");
+
+   public LatexSnowLeopardMaleRenderer(Context context) {
+      super(context, new LatexSnowLeopardMaleModel(context.bakeLayer(LatexSnowLeopardMaleModel.LAYER_LOCATION)), ArmorLatexMaleCatModel.MODEL_SET, 0.5F);
+      this.addLayer(new LatexParticlesLayer<>(this, (LatexSnowLeopardMaleModel)this.getModel()));
+      this.addLayer(TransfurCapeLayer.normalCape(this, context.getModelSet()));
+      this.addLayer(new CustomEyesLayer(this, context.getModelSet()));
+      this.addLayer(GasMaskLayer.forSnouted(this, context.getModelSet()));
+   }
+
+   public ResourceLocation getTextureLocation(LatexSnowLeopardMale entity) {
+      return DEFAULT_SKIN_LOCATION;
+   }
+}

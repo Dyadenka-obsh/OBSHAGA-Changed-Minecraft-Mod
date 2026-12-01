@@ -1,0 +1,36 @@
+package net.ltxprogrammer.changed.client.renderer;
+
+import net.ltxprogrammer.changed.Changed;
+import net.ltxprogrammer.changed.client.renderer.layers.CustomEyesLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.GasMaskLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.LatexParticlesLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.TransfurCapeLayer;
+import net.ltxprogrammer.changed.client.renderer.model.LatexSnakeModel;
+import net.ltxprogrammer.changed.client.renderer.model.armor.ArmorModelPicker;
+import net.ltxprogrammer.changed.client.renderer.model.armor.ArmorSnakeAbdomenModel;
+import net.ltxprogrammer.changed.client.renderer.model.armor.ArmorSnakeUpperBodyModel;
+import net.ltxprogrammer.changed.entity.beast.LatexSnake;
+import net.ltxprogrammer.changed.util.Color3;
+import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.resources.ResourceLocation;
+
+public class LatexSnakeRenderer extends AdvancedHumanoidRenderer<LatexSnake, LatexSnakeModel> {
+   public static final ResourceLocation DEFAULT_SKIN_LOCATION = Changed.modResource("textures/latex_snake.png");
+
+   public LatexSnakeRenderer(Context context) {
+      super(
+         context,
+         new LatexSnakeModel(context.bakeLayer(LatexSnakeModel.LAYER_LOCATION)),
+         ArmorModelPicker.legless(context.getModelSet(), ArmorSnakeUpperBodyModel.MODEL_SET, ArmorSnakeAbdomenModel.MODEL_SET),
+         0.5F
+      );
+      this.addLayer(CustomEyesLayer.builder(this, context.getModelSet()).withSclera(Color3.fromInt(7237230)).build());
+      this.addLayer(TransfurCapeLayer.normalCape(this, context.getModelSet()));
+      this.addLayer(new LatexParticlesLayer<>(this, (LatexSnakeModel)this.model));
+      this.addLayer(GasMaskLayer.forSnouted(this, context.getModelSet()));
+   }
+
+   public ResourceLocation getTextureLocation(LatexSnake entity) {
+      return DEFAULT_SKIN_LOCATION;
+   }
+}

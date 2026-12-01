@@ -1,0 +1,24 @@
+package net.ltxprogrammer.changed.client.renderer;
+
+import net.ltxprogrammer.changed.Changed;
+import net.ltxprogrammer.changed.client.renderer.layers.LatexParticlesLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.TransfurCapeLayer;
+import net.ltxprogrammer.changed.client.renderer.model.LatexBenignWolfModel;
+import net.ltxprogrammer.changed.client.renderer.model.armor.ArmorLatexMaleWolfModel;
+import net.ltxprogrammer.changed.entity.beast.LatexBenignWolf;
+import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.resources.ResourceLocation;
+
+public class LatexBenignWolfRenderer extends AdvancedHumanoidRenderer<LatexBenignWolf, LatexBenignWolfModel> {
+   public static final ResourceLocation DEFAULT_SKIN_LOCATION = Changed.modResource("textures/latex_benign_wolf.png");
+
+   public LatexBenignWolfRenderer(Context context) {
+      super(context, new LatexBenignWolfModel(context.bakeLayer(LatexBenignWolfModel.LAYER_LOCATION)), ArmorLatexMaleWolfModel.MODEL_SET, 0.5F);
+      this.addLayer(new LatexParticlesLayer<>(this, (LatexBenignWolfModel)this.getModel()));
+      this.addLayer(TransfurCapeLayer.normalCape(this, context.getModelSet()));
+   }
+
+   public ResourceLocation getTextureLocation(LatexBenignWolf entity) {
+      return DEFAULT_SKIN_LOCATION;
+   }
+}

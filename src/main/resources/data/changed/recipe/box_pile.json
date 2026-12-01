@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "changed:cardboard_box_small"
+    },
+    {
+      "item": "changed:cardboard_box_small"
+    },
+    {
+      "item": "changed:cardboard_box_small"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "changed:box_pile"
+  }
+}

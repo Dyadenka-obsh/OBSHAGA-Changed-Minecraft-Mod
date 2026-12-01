@@ -1,0 +1,28 @@
+package net.ltxprogrammer.changed.client.renderer;
+
+import net.ltxprogrammer.changed.Changed;
+import net.ltxprogrammer.changed.client.renderer.layers.GasMaskLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.LatexParticlesLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.TransfurCapeLayer;
+import net.ltxprogrammer.changed.client.renderer.model.LatexMutantBloodcellWolfModel;
+import net.ltxprogrammer.changed.client.renderer.model.armor.ArmorLatexFemaleWolfModel;
+import net.ltxprogrammer.changed.entity.beast.LatexMutantBloodcellWolf;
+import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.resources.ResourceLocation;
+
+public class LatexMutantBloodcellWolfRenderer extends AdvancedHumanoidRenderer<LatexMutantBloodcellWolf, LatexMutantBloodcellWolfModel> {
+   public static final ResourceLocation DEFAULT_SKIN_LOCATION = Changed.modResource("textures/latex_mutant_bloodcell_wolf.png");
+
+   public LatexMutantBloodcellWolfRenderer(Context context) {
+      super(
+         context, new LatexMutantBloodcellWolfModel(context.bakeLayer(LatexMutantBloodcellWolfModel.LAYER_LOCATION)), ArmorLatexFemaleWolfModel.MODEL_SET, 0.5F
+      );
+      this.addLayer(new LatexParticlesLayer<>(this, (LatexMutantBloodcellWolfModel)this.getModel()));
+      this.addLayer(TransfurCapeLayer.normalCape(this, context.getModelSet()));
+      this.addLayer(GasMaskLayer.forSnouted(this, context.getModelSet()));
+   }
+
+   public ResourceLocation getTextureLocation(LatexMutantBloodcellWolf entity) {
+      return DEFAULT_SKIN_LOCATION;
+   }
+}

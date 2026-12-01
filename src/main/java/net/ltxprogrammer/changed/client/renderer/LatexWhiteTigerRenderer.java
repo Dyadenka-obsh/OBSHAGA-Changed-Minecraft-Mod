@@ -1,0 +1,28 @@
+package net.ltxprogrammer.changed.client.renderer;
+
+import net.ltxprogrammer.changed.Changed;
+import net.ltxprogrammer.changed.client.renderer.layers.CustomEyesLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.GasMaskLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.LatexParticlesLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.TransfurCapeLayer;
+import net.ltxprogrammer.changed.client.renderer.model.LatexWhiteTigerModel;
+import net.ltxprogrammer.changed.client.renderer.model.armor.ArmorLatexMaleCatModel;
+import net.ltxprogrammer.changed.entity.beast.LatexWhiteTiger;
+import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.resources.ResourceLocation;
+
+public class LatexWhiteTigerRenderer extends AdvancedHumanoidRenderer<LatexWhiteTiger, LatexWhiteTigerModel> {
+   public static final ResourceLocation DEFAULT_SKIN_LOCATION = Changed.modResource("textures/latex_white_tiger.png");
+
+   public LatexWhiteTigerRenderer(Context context) {
+      super(context, new LatexWhiteTigerModel(context.bakeLayer(LatexWhiteTigerModel.LAYER_LOCATION)), ArmorLatexMaleCatModel.MODEL_SET, 0.5F);
+      this.addLayer(new LatexParticlesLayer<>(this, (LatexWhiteTigerModel)this.getModel()));
+      this.addLayer(TransfurCapeLayer.normalCape(this, context.getModelSet()));
+      this.addLayer(new CustomEyesLayer(this, context.getModelSet()));
+      this.addLayer(GasMaskLayer.forSnouted(this, context.getModelSet()));
+   }
+
+   public ResourceLocation getTextureLocation(LatexWhiteTiger entity) {
+      return DEFAULT_SKIN_LOCATION;
+   }
+}

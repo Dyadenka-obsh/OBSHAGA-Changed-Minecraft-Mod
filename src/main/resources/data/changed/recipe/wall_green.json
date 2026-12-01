@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "changed:crafting_green_block"
+  },
+  "result": {
+    "id": "changed:wall_green"
+  }
+}

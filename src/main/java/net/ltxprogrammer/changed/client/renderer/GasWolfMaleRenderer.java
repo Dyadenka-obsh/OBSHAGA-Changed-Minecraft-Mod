@@ -1,0 +1,28 @@
+package net.ltxprogrammer.changed.client.renderer;
+
+import net.ltxprogrammer.changed.Changed;
+import net.ltxprogrammer.changed.client.renderer.layers.CustomCoatLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.CustomEyesLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.GasMaskLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.TransfurCapeLayer;
+import net.ltxprogrammer.changed.client.renderer.model.GasWolfMaleModel;
+import net.ltxprogrammer.changed.client.renderer.model.armor.ArmorLatexMaleWolfModel;
+import net.ltxprogrammer.changed.entity.beast.GasWolfMale;
+import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.resources.ResourceLocation;
+
+public class GasWolfMaleRenderer extends AdvancedHumanoidRenderer<GasWolfMale, GasWolfMaleModel> {
+   public static final ResourceLocation DEFAULT_SKIN_LOCATION = Changed.modResource("textures/gas_wolf_male.png");
+
+   public GasWolfMaleRenderer(Context context) {
+      super(context, new GasWolfMaleModel(context.bakeLayer(GasWolfMaleModel.LAYER_LOCATION)), ArmorLatexMaleWolfModel.MODEL_SET, 0.5F);
+      this.addLayer(TransfurCapeLayer.normalCape(this, context.getModelSet()));
+      this.addLayer(new CustomCoatLayer(this, (GasWolfMaleModel)this.getModel(), Changed.modResource("textures/gas_wolf_male_coat")));
+      this.addLayer(new CustomEyesLayer(this, context.getModelSet()));
+      this.addLayer(GasMaskLayer.forSnouted(this, context.getModelSet()));
+   }
+
+   public ResourceLocation getTextureLocation(GasWolfMale entity) {
+      return DEFAULT_SKIN_LOCATION;
+   }
+}

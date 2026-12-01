@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "changed:wolf_crystal_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "changed:wolf_crystal_fragment"
+  }
+}

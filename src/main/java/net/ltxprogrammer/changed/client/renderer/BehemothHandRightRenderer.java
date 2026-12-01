@@ -1,0 +1,20 @@
+package net.ltxprogrammer.changed.client.renderer;
+
+import net.ltxprogrammer.changed.Changed;
+import net.ltxprogrammer.changed.client.renderer.model.BehemothHandRightModel;
+import net.ltxprogrammer.changed.entity.beast.boss.BehemothHandRight;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.resources.ResourceLocation;
+
+public class BehemothHandRightRenderer extends MobRenderer<BehemothHandRight, BehemothHandRightModel> {
+   public static final ResourceLocation DEFAULT_SKIN_LOCATION = Changed.modResource("textures/behemoth_hand.png");
+
+   public BehemothHandRightRenderer(Context context) {
+      super(context, new BehemothHandRightModel(context.bakeLayer(BehemothHandRightModel.LAYER_LOCATION)), 0.8F);
+   }
+
+   public ResourceLocation getTextureLocation(BehemothHandRight entity) {
+      return DEFAULT_SKIN_LOCATION;
+   }
+}

@@ -1,0 +1,27 @@
+package net.ltxprogrammer.changed.entity.beast;
+
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeMap;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.common.NeoForgeMod;
+
+public class PureWhiteLatexWolf extends WhiteLatexEntity {
+   public PureWhiteLatexWolf(EntityType<? extends PureWhiteLatexWolf> p_19870_, Level p_19871_) {
+      super(p_19870_, p_19871_);
+   }
+
+   @Override
+   protected void setAttributes(AttributeMap attributes) {
+      super.setAttributes(attributes);
+      attributes.getInstance(Attributes.MOVEMENT_SPEED).setBaseValue(0.95);
+      attributes.getInstance(NeoForgeMod.SWIM_SPEED).setBaseValue(0.9);
+   }
+
+   public static Builder createAttributes() {
+      Builder builder = Mob.createMobAttributes();
+      return builder.add(Attributes.SPAWN_REINFORCEMENTS_CHANCE);
+   }
+}

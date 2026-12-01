@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#changed:deny_latex_cover",
+    "#c:glass_blocks",
+    "minecraft:ice",
+    "minecraft:packed_ice",
+    "minecraft:frosted_ice",
+    "minecraft:blue_ice"
+  ]
+}

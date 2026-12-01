@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.ltxprogrammer.changed.mixin.compatibility",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "net.ltxprogrammer.changed.mixin.compatibility.ChangedMixinPlugin",
+  "mixins": [
+    "Curios.CuriosApiMixin"
+  ],
+  "client": [
+    "Create.AdvancedHumanoidRendererMixin",
+    "Create.HumanoidAnimatorMixin",
+    "Curios.AdvancedHumanoidRendererMixin",
+    "Curios.PlayerLayerWrapperMixin",
+    "Sodium.ChunkRenderRebuildTaskMixin",
+    "Sodium.ClonedChunkSectionMixin",
+    "Sodium.CubeDefinitionMixin",
+    "Sodium.EntityRendererMixin",
+    "Sodium.ModelCuboidMixin",
+    "Sodium.WorldSliceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

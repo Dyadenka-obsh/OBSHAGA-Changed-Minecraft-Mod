@@ -1,0 +1,28 @@
+package net.ltxprogrammer.changed.client.renderer;
+
+import net.ltxprogrammer.changed.Changed;
+import net.ltxprogrammer.changed.client.renderer.layers.CustomEyesLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.GasMaskLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.LatexParticlesLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.TransfurCapeLayer;
+import net.ltxprogrammer.changed.client.renderer.model.LatexCrowModel;
+import net.ltxprogrammer.changed.client.renderer.model.armor.ArmorLatexMaleBirdModel;
+import net.ltxprogrammer.changed.entity.beast.LatexCrow;
+import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.resources.ResourceLocation;
+
+public class LatexCrowRenderer extends AdvancedHumanoidRenderer<LatexCrow, LatexCrowModel> {
+   public static final ResourceLocation DEFAULT_SKIN_LOCATION = Changed.modResource("textures/latex_crow.png");
+
+   public LatexCrowRenderer(Context context) {
+      super(context, new LatexCrowModel(context.bakeLayer(LatexCrowModel.LAYER_LOCATION)), ArmorLatexMaleBirdModel.MODEL_SET, 0.5F);
+      this.addLayer(new LatexParticlesLayer<>(this, (LatexCrowModel)this.model));
+      this.addLayer(TransfurCapeLayer.normalCape(this, context.getModelSet()));
+      this.addLayer(new CustomEyesLayer(this, context.getModelSet()));
+      this.addLayer(GasMaskLayer.forLargeSnouted(this, context.getModelSet()));
+   }
+
+   public ResourceLocation getTextureLocation(LatexCrow entity) {
+      return DEFAULT_SKIN_LOCATION;
+   }
+}

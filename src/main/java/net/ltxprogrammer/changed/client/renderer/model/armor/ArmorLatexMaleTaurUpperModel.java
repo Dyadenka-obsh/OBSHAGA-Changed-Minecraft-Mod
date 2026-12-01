@@ -1,0 +1,131 @@
+package net.ltxprogrammer.changed.client.renderer.model.armor;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.ltxprogrammer.changed.Changed;
+import net.ltxprogrammer.changed.client.renderer.animate.AnimatorPresets;
+import net.ltxprogrammer.changed.client.renderer.animate.HumanoidAnimator;
+import net.ltxprogrammer.changed.client.renderer.animate.arm.ArmBobAnimator;
+import net.ltxprogrammer.changed.client.renderer.animate.arm.ArmRideAnimator;
+import net.ltxprogrammer.changed.client.renderer.animate.arm.ArmSwimAnimator;
+import net.ltxprogrammer.changed.client.renderer.animate.upperbody.WolfHeadInitAnimator;
+import net.ltxprogrammer.changed.entity.ChangedEntity;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.ItemStack;
+
+public class ArmorLatexMaleTaurUpperModel<T extends ChangedEntity> extends LatexHumanoidArmorModel<T, ArmorLatexMaleTaurUpperModel<T>> {
+   public static final ArmorModelSet<ChangedEntity, ArmorLatexMaleTaurUpperModel<ChangedEntity>> MODEL_SET = ArmorModelSet.of(
+      Changed.modResource("armor_latex_male_taur_upper"), ArmorLatexMaleTaurUpperModel::createArmorLayer, ArmorLatexMaleTaurUpperModel::new
+   );
+   private final ModelPart RightArm;
+   private final ModelPart LeftArm;
+   private final ModelPart Head;
+   private final ModelPart Torso;
+   private final HumanoidAnimator<T, ArmorLatexMaleTaurUpperModel<T>> animator;
+
+   public ArmorLatexMaleTaurUpperModel(ModelPart modelPart, ArmorModel model) {
+      super(modelPart, model);
+      this.Head = modelPart.getChild("Head");
+      this.Torso = modelPart.getChild("Torso");
+      this.RightArm = modelPart.getChild("RightArm");
+      this.LeftArm = modelPart.getChild("LeftArm");
+      this.animator = HumanoidAnimator.<T, ArmorLatexMaleTaurUpperModel<T>>of(this)
+         .addPreset(AnimatorPresets.taurUpperBody(this.Head, this.Torso, this.LeftArm, this.RightArm))
+         .addAnimator(new WolfHeadInitAnimator<>(this.Head))
+         .addAnimator(new ArmSwimAnimator<>(this.LeftArm, this.RightArm))
+         .addAnimator(new ArmBobAnimator<>(this.LeftArm, this.RightArm))
+         .addAnimator(new ArmRideAnimator<>(this.LeftArm, this.RightArm))
+         .forwardOffset(-7.0F)
+         .hipOffset(-1.5F)
+         .legLength(13.5F)
+         .torsoLength(11.05F);
+   }
+
+   public static LayerDefinition createArmorLayer(ArmorModel layer) {
+      MeshDefinition meshdefinition = new MeshDefinition();
+      PartDefinition partdefinition = meshdefinition.getRoot();
+      PartDefinition Head = partdefinition.addOrReplaceChild(
+         "Head",
+         CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, layer.dualDeformation),
+         PartPose.offset(0.0F, -1.5F, -7.0F)
+      );
+      PartDefinition Torso = partdefinition.addOrReplaceChild(
+         "Torso",
+         CubeListBuilder.create().texOffs(16, 16).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, layer.dualDeformation),
+         PartPose.offset(0.0F, -1.5F, -7.0F)
+      );
+      PartDefinition RightArm = partdefinition.addOrReplaceChild(
+         "RightArm",
+         CubeListBuilder.create().texOffs(40, 16).addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, layer.dualDeformation),
+         PartPose.offset(-5.0F, 0.5F, -7.0F)
+      );
+      PartDefinition LeftArm = partdefinition.addOrReplaceChild(
+         "LeftArm",
+         CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, layer.dualDeformation).mirror(false),
+         PartPose.offset(5.0F, 0.5F, -7.0F)
+      );
+      return LayerDefinition.create(meshdefinition, 64, 32);
+   }
+
+   @Override
+   public HumanoidAnimator<T, ArmorLatexMaleTaurUpperModel<T>> getAnimator(T entity) {
+      return this.animator;
+   }
+
+   @Override
+   public void renderForSlot(
+      T entity,
+      RenderLayerParent<? super T, ?> parent,
+      ItemStack stack,
+      EquipmentSlot slot,
+      PoseStack poseStack,
+      VertexConsumer buffer,
+      int packedLight,
+      int packedOverlay,
+      float red,
+      float green,
+      float blue,
+      float alpha
+   ) {
+      poseStack.pushPose();
+      this.scaleForSlot(parent, slot, poseStack);
+      switch (slot) {
+         case HEAD:
+            this.Head.render(poseStack, buffer, packedLight, packedOverlay, net.minecraft.util.FastColor.ARGB32.colorFromFloat(alpha, red, green, blue));
+            break;
+         case CHEST:
+            this.Torso.render(poseStack, buffer, packedLight, packedOverlay, net.minecraft.util.FastColor.ARGB32.colorFromFloat(alpha, red, green, blue));
+            this.LeftArm.render(poseStack, buffer, packedLight, packedOverlay, net.minecraft.util.FastColor.ARGB32.colorFromFloat(alpha, red, green, blue));
+            this.RightArm.render(poseStack, buffer, packedLight, packedOverlay, net.minecraft.util.FastColor.ARGB32.colorFromFloat(alpha, red, green, blue));
+      }
+
+      poseStack.popPose();
+   }
+
+   @Override
+   public ModelPart getArm(HumanoidArm arm) {
+      return arm == HumanoidArm.LEFT ? this.LeftArm : this.RightArm;
+   }
+
+   @Override
+   public ModelPart getLeg(HumanoidArm leg) {
+      return null;
+   }
+
+   public ModelPart getHead() {
+      return this.Head;
+   }
+
+   @Override
+   public ModelPart getTorso() {
+      return this.Torso;
+   }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "changed:tiles_grayblue_bolted"
+  },
+  "result": {
+    "id": "changed:tiles_grayblue_bolted_stairs"
+  }
+}

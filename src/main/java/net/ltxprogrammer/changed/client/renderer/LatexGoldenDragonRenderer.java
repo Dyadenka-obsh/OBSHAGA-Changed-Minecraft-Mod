@@ -1,0 +1,29 @@
+package net.ltxprogrammer.changed.client.renderer;
+
+import net.ltxprogrammer.changed.Changed;
+import net.ltxprogrammer.changed.client.renderer.layers.CustomEyesLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.GasMaskLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.LatexParticlesLayer;
+import net.ltxprogrammer.changed.client.renderer.layers.TransfurCapeLayer;
+import net.ltxprogrammer.changed.client.renderer.model.LatexGoldenDragonModel;
+import net.ltxprogrammer.changed.client.renderer.model.armor.ArmorLatexMaleWingedDragonModel;
+import net.ltxprogrammer.changed.entity.beast.LatexGoldenDragon;
+import net.ltxprogrammer.changed.util.Color3;
+import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.resources.ResourceLocation;
+
+public class LatexGoldenDragonRenderer extends AdvancedHumanoidRenderer<LatexGoldenDragon, LatexGoldenDragonModel> {
+   public static final ResourceLocation DEFAULT_SKIN_LOCATION = Changed.modResource("textures/latex_golden_dragon.png");
+
+   public LatexGoldenDragonRenderer(Context context) {
+      super(context, new LatexGoldenDragonModel(context.bakeLayer(LatexGoldenDragonModel.LAYER_LOCATION)), ArmorLatexMaleWingedDragonModel.MODEL_SET, 0.5F);
+      this.addLayer(new LatexParticlesLayer<>(this, (LatexGoldenDragonModel)this.getModel()));
+      this.addLayer(TransfurCapeLayer.normalCape(this, context.getModelSet()));
+      this.addLayer(CustomEyesLayer.builder(this, context.getModelSet()).withSclera(Color3.WHITE).withIris(Color3.fromInt(16735298)).build());
+      this.addLayer(GasMaskLayer.forSnouted(this, context.getModelSet()));
+   }
+
+   public ResourceLocation getTextureLocation(LatexGoldenDragon entity) {
+      return DEFAULT_SKIN_LOCATION;
+   }
+}
