@@ -37,7 +37,7 @@ public abstract class PauseScreenMixin extends Screen {
             this.height / 4 + yOffset + -16,
             20,
             20,
-            new net.minecraft.client.gui.components.WidgetSprites(Changed.modResource("textures/gui/basic_player_info.png"), Changed.modResource("textures/gui/basic_player_info.png")),
+            BasicPlayerInfoScreen.BUTTON_SPRITES,
             button -> this.minecraft.setScreen(new BasicPlayerInfoScreen(this, this.minecraft.player))
          )
       );

@@ -35,8 +35,6 @@ public abstract class InventoryScreenMixin extends EffectRenderingInventoryScree
    private float yMouse;
    @Unique
    private static final ResourceLocation LATEX_INVENTORY_LOCATION = Changed.modResource("textures/gui/latex_inventory.png");
-   @Unique
-   private static final ResourceLocation ACCESSORY_ICON = Changed.modResource("textures/gui/basic_player_info.png");
 
    public InventoryScreenMixin(InventoryMenu menu, Inventory inv, Component title) {
       super(menu, inv, title);
@@ -53,7 +51,7 @@ public abstract class InventoryScreenMixin extends EffectRenderingInventoryScree
             this.height / 2 - 22,
             20,
             20,
-            new net.minecraft.client.gui.components.WidgetSprites(ACCESSORY_ICON, ACCESSORY_ICON),
+            net.ltxprogrammer.changed.client.gui.BasicPlayerInfoScreen.BUTTON_SPRITES,
             button -> AccessorySlots.openAccessoriesMenu(((InventoryMenu)this.menu).owner, ((InventoryMenu)this.menu).getCarried())
          )
       );

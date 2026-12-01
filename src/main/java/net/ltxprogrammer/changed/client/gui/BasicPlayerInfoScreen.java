@@ -11,12 +11,17 @@ import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 
 public class BasicPlayerInfoScreen extends Screen {
+   public static final WidgetSprites BUTTON_SPRITES = new WidgetSprites(
+      Changed.modResource("widget/basic_player_info"),
+      Changed.modResource("widget/basic_player_info_highlighted")
+   );
    private final Screen lastScreen;
    @Nullable
    private final Player player;

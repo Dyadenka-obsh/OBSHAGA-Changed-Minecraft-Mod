@@ -28,8 +28,6 @@ public abstract class CreativeModeInventoryScreenMixin extends EffectRenderingIn
    @Shadow
    private static CreativeModeTab selectedTab;
    @Unique
-   private static final ResourceLocation ACCESSORY_ICON = Changed.modResource("textures/gui/basic_player_info.png");
-   @Unique
    private boolean buttonClicked;
    @Unique
    private Button accessoryButton;
@@ -44,7 +42,7 @@ public abstract class CreativeModeInventoryScreenMixin extends EffectRenderingIn
    )
    protected void addAccessoryButton(CallbackInfo ci) {
       this.accessoryButton = (Button)this.addRenderableWidget(
-         new ImageButton(this.leftPos - 24, this.height / 2 - 22, 20, 20, new net.minecraft.client.gui.components.WidgetSprites(ACCESSORY_ICON, ACCESSORY_ICON), button -> {
+         new ImageButton(this.leftPos - 24, this.height / 2 - 22, 20, 20, net.ltxprogrammer.changed.client.gui.BasicPlayerInfoScreen.BUTTON_SPRITES, button -> {
             if (((ItemPickerMenu)this.menu).inventoryMenu instanceof InventoryMenu invMenu) {
                AccessorySlots.openAccessoriesMenu(invMenu.owner, ((ItemPickerMenu)this.menu).getCarried());
                ((ItemPickerMenu)this.menu).setCarried(ItemStack.EMPTY);

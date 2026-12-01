@@ -171,7 +171,14 @@ public abstract class ChangedRegistry<T> {
 
         @Nullable
         public ResourceLocation getKey(T value) {
-            return this.get().getKey(value);
+            if (value == null) {
+                return null;
+            }
+            Registry<T> registry = this.get();
+            if (registry instanceof net.minecraft.core.DefaultedRegistry<T>) {
+                return registry.getResourceKey(value).map(ResourceKey::location).orElse(null);
+            }
+            return registry.getKey(value);
         }
 
         public Optional<ResourceLocation> getKeySafe(T value) {
@@ -179,8 +186,11 @@ public abstract class ChangedRegistry<T> {
         }
 
         @Nullable
-        public T getValue(ResourceLocation key) {
-            return this.get().get(key);
+        public T getValue(@Nullable ResourceLocation key) {
+            if (key == null) {
+                return null;
+            }
+            return this.get().getOptional(key).orElse(null);
         }
 
         public Set<ResourceLocation> getKeys() {
@@ -192,12 +202,22 @@ public abstract class ChangedRegistry<T> {
         }
 
         public int getID(T value) {
-            return this.get().getId(value);
+            if (value == null) {
+                return -1;
+            }
+            Registry<T> registry = this.get();
+            if (registry instanceof net.minecraft.core.DefaultedRegistry<T>) {
+                return registry.getResourceKey(value).isPresent() ? registry.getId(value) : -1;
+            }
+            return registry.getId(value);
         }
 
         @Nullable
         public T getValue(int id) {
-            return this.get().byId(id);
+            if (id < 0) {
+                return null;
+            }
+            return this.get().getHolder(id).map(net.minecraft.core.Holder::value).orElse(null);
         }
 
         public Optional<Holder<T>> getHolder(T value) {

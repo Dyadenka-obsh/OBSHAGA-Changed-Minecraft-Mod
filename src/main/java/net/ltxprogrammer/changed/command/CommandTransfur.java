@@ -184,7 +184,7 @@ public class CommandTransfur {
             final ServerPlayer player = players.stream().findFirst().get();
             int success = transfurPlayer(source, player, form, transfurCause, tag);
             if (success > 0)
-                source.sendSuccess(() -> Component.translatable("command.changed.success.transfurred.one", player.getScoreboardName(), form), false);
+                source.sendSuccess(() -> Component.translatable("command.changed.success.transfurred.one", player.getScoreboardName(), form.toString()), false);
             return success;
         } else if (players.size() > 1) {
             int success = players.stream().map(player -> {
@@ -195,7 +195,7 @@ public class CommandTransfur {
                 }
             }).reduce(0, Integer::sum);
             if (success > 0)
-                source.sendSuccess(() -> Component.translatable("command.changed.success.transfurred.many", success, form), false);
+                source.sendSuccess(() -> Component.translatable("command.changed.success.transfurred.many", success, form.toString()), false);
             return success;
         } else
             return 0;

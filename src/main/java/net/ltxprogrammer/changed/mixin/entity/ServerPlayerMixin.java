@@ -123,7 +123,7 @@ public abstract class ServerPlayerMixin extends Player implements PlayerDataExte
    private void readTransfurVariant(CompoundTag tag) {
       if (tag.contains("TransfurVariant")) {
          ResourceLocation variantId = TagUtil.getResourceLocation(tag, "TransfurVariant");
-         TransfurVariant<?> variant = (TransfurVariant<?>)ChangedRegistry.TRANSFUR_VARIANT.get().get(variantId);
+         TransfurVariant<?> variant = ChangedRegistry.TRANSFUR_VARIANT.getValue(variantId);
          if (variant == null) {
             Changed.LOGGER.warn("Missing transfur variant registry entry for {}, falling back", variantId);
             variant = (TransfurVariant<?>)ChangedTransfurVariants.FALLBACK_VARIANT.get();
@@ -177,8 +177,9 @@ public abstract class ServerPlayerMixin extends Player implements PlayerDataExte
       this.readTransfurVariant(tag);
       if (tag.contains("PlayerMover")) {
          try {
-            this.setPlayerMover(((PlayerMover)ChangedRegistry.PLAYER_MOVER.get().get(TagUtil.getResourceLocation(tag, "PlayerMover"))).createInstance());
-            if (tag.contains("PlayerMoverInstance")) {
+            PlayerMover<?> mover = ChangedRegistry.PLAYER_MOVER.getValue(TagUtil.getResourceLocation(tag, "PlayerMover"));
+            this.setPlayerMover(mover != null ? mover.createInstance() : null);
+            if (tag.contains("PlayerMoverInstance") && this.getPlayerMover() != null) {
                this.getPlayerMover().readFrom(tag.getCompound("PlayerMoverInstance"));
             }
          } catch (Exception var6) {

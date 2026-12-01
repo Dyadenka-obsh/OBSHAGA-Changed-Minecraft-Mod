@@ -328,7 +328,7 @@ public interface ModificationVector {
 
         @Override
         public Component getDisplayText() {
-            return Component.translatable(this.displayId, this.registry.getKey(this.getCurrentValue.get()));
+            return Component.translatable(this.displayId, String.valueOf(this.registry.getKey(this.getCurrentValue.get())));
         }
 
         @Nullable
