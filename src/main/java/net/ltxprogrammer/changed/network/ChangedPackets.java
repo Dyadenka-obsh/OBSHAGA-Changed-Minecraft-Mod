@@ -4,6 +4,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 import net.ltxprogrammer.changed.Changed;
 import net.ltxprogrammer.changed.block.CustomFallable;
+import net.ltxprogrammer.changed.entity.AccessoryEntities;
 import net.ltxprogrammer.changed.network.ExtraJumpKeybind;
 import net.ltxprogrammer.changed.network.VariantAbilityActivate;
 import net.ltxprogrammer.changed.network.packet.AbilityPayloadPacket;
@@ -60,6 +61,7 @@ public class ChangedPackets {
         registerPlayToClient(registrar, DebuggerPacket.TYPE, DebuggerPacket::new);
         registerPlayToClient(registrar, AbilityPayloadPacket.TYPE, AbilityPayloadPacket::new);
         registerPlayBidirectional(registrar, AccessoryEventPacket.TYPE, AccessoryEventPacket::new);
+        registerPlayToClient(registrar, AccessoryEntities.SyncPacket.TYPE, AccessoryEntities.SyncPacket::new);
         registerPlayBidirectional(registrar, AccessorySyncPacket.TYPE, AccessorySyncPacket::new);
         registerPlayToClient(registrar, (CustomPacketPayload.Type) AnimationEventPacket.TYPE, AnimationEventPacket::new);
         registerPlayToClient(registrar, AssimilatedEntitySyncPacket.TYPE, AssimilatedEntitySyncPacket::new);
