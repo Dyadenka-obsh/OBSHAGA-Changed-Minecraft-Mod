@@ -21,7 +21,7 @@ public interface SpecializedItemRendering {
 
     void loadSpecialModels(Consumer<ModelResourceLocation> loader);
 
-    @EventBusSubscriber(modid = "changed", value = Dist.CLIENT)
+    @EventBusSubscriber(modid = "changed", bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     class Event {
         @SubscribeEvent
         public static void onModelRegistryEvent(RegisterAdditional event) {

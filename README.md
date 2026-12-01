@@ -28,13 +28,13 @@
 > **All questions, suggestions, and requests regarding adding new features or content should be sent to the author of the original repository:** [LtxProgrammer/Changed-Minecraft-Mod](https://github.com/LtxProgrammer/Changed-Minecraft-Mod).
 > Please report bugs, crashes, or compatibility issues **specific to this 1.21.1 NeoForge port** on [our issue tracker](https://github.com/Dyadenka-obsh/OBSHAGA-Changed-Minecraft-Mod/issues) rather than the upstream author's tracker.
 
-This repository holds the source code for **changed-port-0.15.7**, porting the `v0.15.7` codebase of *Changed: Minecraft Mod* to **Minecraft 1.21.1** (`NeoForge 21.1.267`, **Java 21**).
+This repository holds the source code for **changed-port-0.15.7**, porting the `v0.15.7` codebase of *Changed: Minecraft Mod* to **Minecraft 1.21.1** (`NeoForge 21.1.65+`, **Java 21**).
 To preserve compatibility with existing registries, resources, datapacks, and world data, the internal `modId` remains `changed`.
 
 ## Requirements & Compatibility
 
 - **Minecraft:** `1.21.1`
-- **NeoForge:** `21.1.267`+
+- **NeoForge:** `21.1.65`+
 - **Java:** `21` (JDK 21)
 
 Optional compatibility mixins (`changed.compatibility.mixins.json`) are managed by `ChangedMixinPlugin` and activate automatically when compatible mods are present:
