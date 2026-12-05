@@ -243,27 +243,25 @@ public class AbilityRenderer implements ResourceManagerReloadListener {
       RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_BLOCKS);
       RenderSystem.enableBlend();
       RenderSystem.blendFunc(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA);
-      org.joml.Matrix4fStack modelViewStack = RenderSystem.getModelViewStack();
-      modelViewStack.pushMatrix();
-      modelViewStack.translate((float)x, (float)y, 100.0F + this.blitOffset);
-      modelViewStack.translate((float)scale * 0.5F, (float)scale * 0.5F, 0.0F);
-      BufferSource bufferSource = Minecraft.getInstance().renderBuffers().bufferSource();
+      PoseStack poseStack = graphics.pose();
+      poseStack.pushPose();
+      poseStack.translate((float)x + (float)scale * 0.5F, (float)y + (float)scale * 0.5F, 100.0F + this.blitOffset);
+      BufferSource bufferSource = graphics.bufferSource();
       boolean flatLight = !model.usesBlockLight();
       if (flatLight) {
          Lighting.setupForFlatItems();
       }
 
       if (shadow) {
-         modelViewStack.pushMatrix();
-         modelViewStack.translate((float)scale / 16.0F, (float)scale / 16.0F, -10.0F);
-         modelViewStack.scale(1.0F, -1.0F, 1.0F);
-         modelViewStack.scale((float)scale, (float)scale, (float)scale);
-         RenderSystem.applyModelViewMatrix();
+         poseStack.pushPose();
+         poseStack.translate((float)scale / 16.0F, (float)scale / 16.0F, -10.0F);
+         poseStack.mulPose(new org.joml.Matrix4f().scaling(1.0F, -1.0F, 1.0F));
+         poseStack.scale((float)scale, (float)scale, (float)scale);
          this.render(
             abilityInstance,
             ItemDisplayContext.GUI,
             false,
-            graphics.pose(),
+            poseStack,
             bufferSource,
             0,
             OverlayTexture.NO_OVERLAY,
@@ -273,26 +271,24 @@ public class AbilityRenderer implements ResourceManagerReloadListener {
             0.0F,
             alpha * 0.5F
          );
-         bufferSource.endBatch();
-         modelViewStack.popMatrix();
+         graphics.flush();
+         poseStack.popPose();
       }
 
-      modelViewStack.scale(1.0F, -1.0F, 1.0F);
-      modelViewStack.scale((float)scale, (float)scale, (float)scale);
-      RenderSystem.applyModelViewMatrix();
+      poseStack.mulPose(new org.joml.Matrix4f().scaling(1.0F, -1.0F, 1.0F));
+      poseStack.scale((float)scale, (float)scale, (float)scale);
       graphics.setColor(1.0F, 1.0F, 1.0F, alpha);
       this.render(
-         abilityInstance, ItemDisplayContext.GUI, false, graphics.pose(), bufferSource, 15728880, OverlayTexture.NO_OVERLAY, model, 1.0F, 1.0F, 1.0F, alpha
+         abilityInstance, ItemDisplayContext.GUI, false, poseStack, bufferSource, 15728880, OverlayTexture.NO_OVERLAY, model, 1.0F, 1.0F, 1.0F, alpha
       );
-      bufferSource.endBatch();
+      graphics.flush();
       graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.enableDepthTest();
       if (flatLight) {
          Lighting.setupFor3DItems();
       }
 
-      modelViewStack.popMatrix();
-      RenderSystem.applyModelViewMatrix();
+      poseStack.popPose();
    }
 
    public void renderAndDecorateAbility(GuiGraphics graphics, AbstractAbilityInstance abilityInstance, int x, int y) {

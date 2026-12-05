@@ -36,15 +36,25 @@ public class ChangedOverlays {
    public static void registerOverlays(RegisterGuiLayersEvent event) {
       event.registerAboveAll(DANGER_OVERLAY, (graphics, deltaTracker) -> {
          Minecraft mc = Minecraft.getInstance();
+         RenderSystem.enableBlend();
+         RenderSystem.defaultBlendFunc();
+         RenderSystem.disableDepthTest();
          TransfurProgressOverlay.renderDangerOverlay(
             mc.gui, graphics, deltaTracker.getGameTimeDeltaPartialTick(true), graphics.guiWidth(), graphics.guiHeight()
          );
+         RenderSystem.enableDepthTest();
+         RenderSystem.disableBlend();
       });
       event.registerAbove(DANGER_OVERLAY, ABILITY_OVERLAY, (graphics, deltaTracker) -> {
          Minecraft mc = Minecraft.getInstance();
+         RenderSystem.enableBlend();
+         RenderSystem.defaultBlendFunc();
+         RenderSystem.disableDepthTest();
          AbilityOverlay.renderSelectedAbility(
             mc.gui, graphics, deltaTracker.getGameTimeDeltaPartialTick(true), graphics.guiWidth(), graphics.guiHeight()
          );
+         RenderSystem.enableDepthTest();
+         RenderSystem.disableBlend();
       });
       event.registerAbove(VanillaGuiLayers.EXPERIENCE_BAR, GRABBED_OVERLAY, (graphics, deltaTracker) -> {
          Minecraft mc = Minecraft.getInstance();
@@ -57,6 +67,7 @@ public class ChangedOverlays {
             ext.isEyeInGas(TransfurGas.class).map(Gas::getColor).ifPresent(color -> {
                int screenWidth = graphics.guiWidth();
                int screenHeight = graphics.guiHeight();
+               org.joml.Matrix4f pose = graphics.pose().last().pose();
                RenderSystem.disableDepthTest();
                RenderSystem.depthMask(false);
                RenderSystem.enableBlend();
@@ -65,10 +76,10 @@ public class ChangedOverlays {
                RenderSystem.setShader(GameRenderer::getPositionTexShader);
                RenderSystem.setShaderTexture(0, VIGNETTE_LOCATION);
                BufferBuilder bufferbuilder = Tesselator.getInstance().begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-               bufferbuilder.addVertex(0.0F, (float)screenHeight, -90.0F).setUv(0.0F, 1.0F);
-               bufferbuilder.addVertex((float)screenWidth, (float)screenHeight, -90.0F).setUv(1.0F, 1.0F);
-               bufferbuilder.addVertex((float)screenWidth, 0.0F, -90.0F).setUv(1.0F, 0.0F);
-               bufferbuilder.addVertex(0.0F, 0.0F, -90.0F).setUv(0.0F, 0.0F);
+               bufferbuilder.addVertex(pose, 0.0F, (float)screenHeight, 0.0F).setUv(0.0F, 1.0F);
+               bufferbuilder.addVertex(pose, (float)screenWidth, (float)screenHeight, 0.0F).setUv(1.0F, 1.0F);
+               bufferbuilder.addVertex(pose, (float)screenWidth, 0.0F, 0.0F).setUv(1.0F, 0.0F);
+               bufferbuilder.addVertex(pose, 0.0F, 0.0F, 0.0F).setUv(0.0F, 0.0F);
                BufferUploader.drawWithShader(bufferbuilder.buildOrThrow());
                RenderSystem.depthMask(true);
                RenderSystem.enableDepthTest();

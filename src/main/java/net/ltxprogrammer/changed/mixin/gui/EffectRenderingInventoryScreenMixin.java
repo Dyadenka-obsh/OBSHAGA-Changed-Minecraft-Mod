@@ -40,6 +40,7 @@ public abstract class EffectRenderingInventoryScreenMixin<T extends AbstractCont
          ProcessTransfur.ifPlayerTransfurred(this.minecraft.player, variant -> {
             if (!ProcessTransfur.isPlayerNotLatex(this.minecraft.player)) {
                AbstractRadialScreen.ColorScheme colorPair = AbstractRadialScreen.getColors(variant);
+               RenderSystem.enableBlend();
                RenderSystem.setShaderTexture(0, LATEX_INVENTORY_LOCATION);
                int i = this.topPos;
 
@@ -62,6 +63,7 @@ public abstract class EffectRenderingInventoryScreenMixin<T extends AbstractCont
                }
 
                graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+               RenderSystem.disableBlend();
                callback.cancel();
             }
          });

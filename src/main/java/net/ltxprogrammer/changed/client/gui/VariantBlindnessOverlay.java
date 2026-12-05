@@ -61,17 +61,18 @@ public class VariantBlindnessOverlay {
                   RenderSystem.enableBlend();
                   RenderSystem.blendFunc(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA);
                   graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+                  org.joml.Matrix4f pose = graphics.pose().last().pose();
                   BufferBuilder bufferbuilder = Tesselator.getInstance().begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-                  bufferbuilder.addVertex(0.0F, (float)screenHeight, -90.0F)
+                  bufferbuilder.addVertex(pose, 0.0F, (float)screenHeight, 0.0F)
                      .setUv(0.0F, 1.0F)
                      .setColor(color.red(), color.green(), color.blue(), alpha);
-                  bufferbuilder.addVertex((float)screenWidth, (float)screenHeight, -90.0F)
+                  bufferbuilder.addVertex(pose, (float)screenWidth, (float)screenHeight, 0.0F)
                      .setUv(1.0F, 1.0F)
                      .setColor(color.red(), color.green(), color.blue(), alpha);
-                  bufferbuilder.addVertex((float)screenWidth, 0.0F, -90.0F)
+                  bufferbuilder.addVertex(pose, (float)screenWidth, 0.0F, 0.0F)
                      .setUv(1.0F, 0.0F)
                      .setColor(color.red(), color.green(), color.blue(), alpha);
-                  bufferbuilder.addVertex(0.0F, 0.0F, -90.0F).setUv(0.0F, 0.0F).setColor(color.red(), color.green(), color.blue(), alpha);
+                  bufferbuilder.addVertex(pose, 0.0F, 0.0F, 0.0F).setUv(0.0F, 0.0F).setColor(color.red(), color.green(), color.blue(), alpha);
                   com.mojang.blaze3d.vertex.BufferUploader.drawWithShader(bufferbuilder.buildOrThrow());
                   RenderSystem.depthMask(true);
                   RenderSystem.defaultBlendFunc();

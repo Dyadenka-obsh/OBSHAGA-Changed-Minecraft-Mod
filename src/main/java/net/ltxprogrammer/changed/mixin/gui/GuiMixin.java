@@ -185,9 +185,11 @@ public abstract class GuiMixin {
             callback.cancel();
             Player player = this.getCameraPlayer();
             if (player != null) {
+               RenderSystem.enableBlend();
                graphics.setColor(1.0F, 1.0F, 1.0F, 0.25F);
                graphics.blitSprite(HOTBAR_SPRITE, graphics.guiWidth() / 2 - 91, graphics.guiHeight() - 22, 182, 22);
                graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+               RenderSystem.disableBlend();
             }
          }
       });

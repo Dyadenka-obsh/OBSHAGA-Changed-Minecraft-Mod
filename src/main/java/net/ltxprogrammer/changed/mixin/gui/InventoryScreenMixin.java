@@ -100,6 +100,7 @@ public abstract class InventoryScreenMixin extends EffectRenderingInventoryScree
                      AbstractRadialScreen.ColorScheme colorPair = AbstractRadialScreen.getColors(variant);
                      Color3 primary = colorPair.background();
                      Color3 secondary = colorPair.foreground();
+                     RenderSystem.enableBlend();
                      RenderSystem.setShader(GameRenderer::getPositionTexShader);
                      RenderSystem.setShaderTexture(0, LATEX_INVENTORY_LOCATION);
                      graphics.setColor(secondary.red(), secondary.green(), secondary.blue(), 1.0F);
@@ -107,6 +108,7 @@ public abstract class InventoryScreenMixin extends EffectRenderingInventoryScree
                      graphics.setColor(primary.red(), primary.green(), primary.blue(), 1.0F);
                      graphics.blit(LATEX_INVENTORY_LOCATION, i, j, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 768, 256);
                      graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+                     RenderSystem.disableBlend();
                      InventoryScreen.renderEntityInInventoryFollowsMouse(
                         graphics, i + 26, j + 8, i + 75, j + 78, 30, 0.0625F, this.xMouse, this.yMouse, this.minecraft.player
                      );
