@@ -73,6 +73,7 @@ public class Changed {
     public static final String MODID = "changed";
     public static final Logger LOGGER = LogManager.getLogger(Changed.class);
     public static ChangedConfig config;
+    public static net.ltxprogrammer.changed.world.ChangedDataFixer dataFixer;
 
     public Changed(IEventBus modEventBus, ModContainer modContainer) {
         instance = this;
@@ -153,6 +154,7 @@ public class Changed {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        dataFixer = new net.ltxprogrammer.changed.world.ChangedDataFixer();
         var ignoredGameRules = ChangedGameRules.RULE_KEEP_BRAIN;
         event.enqueueWork(() -> {
             if (!config.common.downloadPatreonContent.get()) {

@@ -433,7 +433,7 @@ public class FacilityPieces extends SimplePreparableReloadListener<Set<Configure
             }
          }
 
-         Optional<Zone> zone = entrancePiece.getGluBlocks().stream().map(info -> GluBlock.getZone(info.nbt())).findAny();
+         Optional<Zone> zone = entrancePiece.getGluBlocks().stream().map(info -> GluBlock.getZone(info.nbt())).filter(Objects::nonNull).findAny();
          if (zone.isEmpty()) {
             Changed.LOGGER.warn("Facility entrance piece {} is missing glu blocks", entranceNew.getName());
             return Optional.empty();

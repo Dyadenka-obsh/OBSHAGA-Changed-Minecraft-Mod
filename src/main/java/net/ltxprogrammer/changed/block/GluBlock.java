@@ -41,6 +41,9 @@ public class GluBlock extends Block implements EntityBlock, GameMasterBlock {
    }
 
    public static Zone getZone(CompoundTag nbt) {
+      if (nbt == null || !nbt.contains("zone")) {
+         return null;
+      }
       return ChangedRegistry.FACILITY_ZONES.getValue(TagUtil.getResourceLocation(nbt, "zone"));
    }
 

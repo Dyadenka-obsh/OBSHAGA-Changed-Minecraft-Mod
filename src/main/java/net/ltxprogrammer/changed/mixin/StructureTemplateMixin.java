@@ -58,7 +58,9 @@ public abstract class StructureTemplateMixin implements StructureTemplateExtende
       method = {"load"}
    )
    public void updateWithCDFU(HolderGetter<Block> registry, CompoundTag tag, Operation<Void> original) {
-      // TODO(stage-8): restore Changed.dataFixer
+      if (Changed.dataFixer != null) {
+         Changed.dataFixer.updateCompoundTag(DataFixTypes.STRUCTURE, tag);
+      }
 
       original.call(new Object[]{registry, tag});
       this.changed$latexCoverPalettes.clear();

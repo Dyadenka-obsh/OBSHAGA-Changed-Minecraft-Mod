@@ -33,7 +33,9 @@ public class GluReplacementProcessor extends StructureProcessor {
    ) {
       BlockState blockstate = blockInfo.state();
       if (blockstate.is((Block)ChangedBlocks.GLU_BLOCK.get())) {
-         // TODO(stage-7/8): apply Changed.dataFixer.updateBlockEntity(blockInfo.nbt()) once ChangedDataFixer is wired.
+         if (Changed.dataFixer != null && blockInfo.nbt() != null) {
+            Changed.dataFixer.updateBlockEntity(blockInfo.nbt());
+         }
 
          String s = blockInfo.nbt().getString("final_state");
 
