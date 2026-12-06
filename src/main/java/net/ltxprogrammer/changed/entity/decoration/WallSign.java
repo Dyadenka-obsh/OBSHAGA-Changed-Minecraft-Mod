@@ -190,13 +190,16 @@ public class WallSign extends HangingEntity {
       return Vec3.atLowerCornerOf(this.pos);
    }
 
-   public Packet<ClientGamePacketListener> getAddEntityPacket() {
+   @Override
+   public Packet<ClientGamePacketListener> getAddEntityPacket(net.minecraft.server.level.ServerEntity entity) {
       return new ClientboundAddEntityPacket(this, this.direction.get3DDataValue(), this.getPos());
    }
 
+   @Override
    public void recreateFromPacket(ClientboundAddEntityPacket packet) {
       super.recreateFromPacket(packet);
-      this.setDirection(Direction.from3DDataValue(packet.getData()));
+      Direction dir = Direction.from3DDataValue(packet.getData());
+      this.setDirection(dir.getAxis().isHorizontal() ? dir : Direction.SOUTH);
    }
 
    public ItemStack getPickResult() {

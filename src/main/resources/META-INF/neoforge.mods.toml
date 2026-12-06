@@ -21,8 +21,8 @@ issueTrackerURL="https://github.com/Dyadenka-obsh/OBSHAGA-Changed-Minecraft-Mod/
 
 [[mods]] #mandatory
 modId="changed" #mandatory
-version="0.15.7.2" #mandatory
-displayName="changed-port-0.15.7.2" #mandatory
+version="0.15.7.3" #mandatory
+displayName="changed-port-0.15.7.3" #mandatory
 #updateJSONURL="" #optional
 displayURL="https://github.com/Dyadenka-obsh/OBSHAGA-Changed-Minecraft-Mod" #optional
 logoFile="icon@400.png" #optional

@@ -49,7 +49,14 @@ public class ChangedBlockEntities {
     );
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GasCanisterBlockEntity>> GAS_CANISTER = REGISTRY.register(
         "gas_canister",
-        deferredProvider(GasCanisterBlockEntity::new, ChangedBlocks.SKUNK_GAS_CANISTER, ChangedBlocks.TIGER_GAS_CANISTER, ChangedBlocks.WOLF_GAS_CANISTER)
+        deferredProvider(
+            GasCanisterBlockEntity::new,
+            ChangedBlocks.EMPTY_CANISTER,
+            ChangedBlocks.OXYGENATED_WATER_CANISTER,
+            ChangedBlocks.SKUNK_GAS_CANISTER,
+            ChangedBlocks.TIGER_GAS_CANISTER,
+            ChangedBlocks.WOLF_GAS_CANISTER
+        )
     );
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GluBlockEntity>> GLU = REGISTRY.register(
         "glu", deferredProvider(GluBlockEntity::new, ChangedBlocks.GLU_BLOCK)
