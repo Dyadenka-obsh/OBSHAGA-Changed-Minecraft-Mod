@@ -6,7 +6,9 @@ import java.util.Map;
 import net.caffeinemc.mods.sodium.client.render.chunk.RenderSection;
 import net.caffeinemc.mods.sodium.client.render.chunk.compile.ChunkBuildBuffers;
 import net.caffeinemc.mods.sodium.client.render.chunk.compile.ChunkBuildContext;
+import net.caffeinemc.mods.sodium.client.render.chunk.compile.ChunkBuildOutput;
 import net.caffeinemc.mods.sodium.client.render.chunk.compile.tasks.ChunkBuilderMeshingTask;
+import net.caffeinemc.mods.sodium.client.render.chunk.compile.tasks.ChunkBuilderTask;
 import net.caffeinemc.mods.sodium.client.render.chunk.terrain.material.DefaultMaterials;
 import net.caffeinemc.mods.sodium.client.render.chunk.terrain.material.Material;
 import net.caffeinemc.mods.sodium.client.render.chunk.vertex.format.ChunkVertexEncoder.Vertex;
@@ -36,10 +38,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
    value = {ChunkBuilderMeshingTask.class},
    remap = false
 )
-public abstract class ChunkRenderRebuildTaskMixin {
-   @Shadow
-   @Final
-   protected RenderSection render;
+public abstract class ChunkRenderRebuildTaskMixin extends ChunkBuilderTask<ChunkBuildOutput> {
+   protected ChunkRenderRebuildTaskMixin(RenderSection render, int submitTime, org.joml.Vector3dc absoluteCameraPos) {
+      super(render, submitTime, absoluteCameraPos);
+   }
 
    @Unique
    public LatexCoverState getLatexCoverState(LevelSlice slice, BlockPos blockPos) {
