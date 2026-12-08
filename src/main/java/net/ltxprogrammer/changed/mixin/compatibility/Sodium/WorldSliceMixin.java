@@ -40,9 +40,13 @@ public abstract class WorldSliceMixin implements WorldSliceExtension {
    @Shadow
    private int originBlockZ;
    @Unique
-   private final LatexCoverState[][] latexCoverStatesArrays;
+   private LatexCoverState[][] latexCoverStatesArrays;
 
-   public WorldSliceMixin() {
+   @Inject(
+      method = {"<init>"},
+      at = {@At("TAIL")}
+   )
+   private void initChanged(net.minecraft.client.multiplayer.ClientLevel level, CallbackInfo ci) {
       this.latexCoverStatesArrays = new LatexCoverState[SECTION_ARRAY_SIZE][4096];
    }
 
@@ -100,6 +104,9 @@ public abstract class WorldSliceMixin implements WorldSliceExtension {
       at = {@At("TAIL")}
    )
    public void copyChangedSectionData(ChunkRenderContext context, int sectionIndex, CallbackInfo ci) {
+      if (this.latexCoverStatesArrays == null) {
+         this.latexCoverStatesArrays = new LatexCoverState[SECTION_ARRAY_SIZE][4096];
+      }
       ClonedChunkSection section = context.getSections()[sectionIndex];
 
       try {
