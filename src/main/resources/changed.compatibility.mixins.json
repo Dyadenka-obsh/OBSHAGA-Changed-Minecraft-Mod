@@ -15,7 +15,6 @@
     "Sodium.ChunkRenderRebuildTaskMixin",
     "Sodium.ClonedChunkSectionMixin",
     "Sodium.CubeDefinitionMixin",
-    "Sodium.EntityRendererMixin",
     "Sodium.ModelCuboidMixin",
     "Sodium.WorldSliceMixin"
   ],

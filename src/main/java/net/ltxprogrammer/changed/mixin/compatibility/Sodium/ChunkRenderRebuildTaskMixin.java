@@ -39,10 +39,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ChunkRenderRebuildTaskMixin {
    @Shadow
    @Final
-   private RandomSource random;
-   @Shadow
-   @Final
-   private RenderSection render;
+   protected RenderSection render;
 
    @Unique
    public LatexCoverState getLatexCoverState(LevelSlice slice, BlockPos blockPos) {
@@ -69,6 +66,7 @@ public abstract class ChunkRenderRebuildTaskMixin {
       new MutableBlockPos();
       Vertex[] vertices = Vertex.uninitializedQuad();
       Map<RenderType, OptimizedVertexBuilder> builderCache = new HashMap<>();
+      RandomSource random = RandomSource.create();
       int minX = this.render.getOriginX();
       int minY = this.render.getOriginY();
       int minZ = this.render.getOriginZ();
@@ -102,7 +100,7 @@ public abstract class ChunkRenderRebuildTaskMixin {
                         builderCache.computeIfAbsent(rendertype, type -> new OptimizedVertexBuilder(vertices, buffers.get(material), material)),
                         blockState,
                         latexCoverState,
-                        this.random
+                        random
                      );
                   if (rendered) {
                      blockPos.set(x & 15, y & 15, z & 15);
