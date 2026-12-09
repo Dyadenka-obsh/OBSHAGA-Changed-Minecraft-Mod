@@ -112,8 +112,6 @@ public class SurfaceNBTPiece extends StructurePiece {
          settings.addProcessor(ChestLootTableProcessor.of(this.lootTable));
       }
 
-      this.template.placeInWorld(level, this.generationPosition, this.generationPosition, settings, random, 2);
-
       try {
          this.template.placeInWorld(level, this.generationPosition, this.generationPosition, settings, random, 2);
       } catch (Exception var12) {

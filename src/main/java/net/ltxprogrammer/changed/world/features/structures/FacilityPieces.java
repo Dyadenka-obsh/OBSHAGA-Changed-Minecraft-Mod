@@ -323,13 +323,18 @@ public class FacilityPieces extends SimplePreparableReloadListener<Set<Configure
          .filter(entry -> requiredPiece.connectsTo.isEmpty() || requiredPiece.connectsTo.contains(entry.getKey()))
          .flatMap(entry -> entry.getValue().stream())
          .filter(
-            placedPiece -> facilityContext.pieceDependents.get(placedPiece).isEmpty()
-                  && facilityContext.configuredPieceCounts.get(placedPiece.definition) > placedPiece.definition.minimum
+            placedPiece -> placedPiece.parent != null
+                  && placedPiece.definition.getFacilityPiece().getType() == ChangedFacilityPieceTypes.ROOM.get()
+                  && facilityContext.pieceDependents.get(placedPiece).isEmpty()
+                  && facilityContext.configuredPieceCounts.getOrDefault(placedPiece.definition, 0) > placedPiece.definition.minimum
          )
          .filter(placedPiece -> meetsPiecePositionRequirements(facilityContext, placedPiece.parent.instance.getBoundingBox()).test(requiredPiece))
          .toList();
       Stream<FacilityPieces.PlacedFacilityPiece> replacedRoomStream = replaceableRooms.stream().map(replacingPiece -> {
          FacilityPieces.PlacedFacilityPiece parent = replacingPiece.getParent();
+         if (parent == null) {
+            return null;
+         }
          List<GenStep> starts = new ArrayList<>();
          parent.instance.addSteps(null, starts);
          if (starts.isEmpty()) {
@@ -538,7 +543,8 @@ public class FacilityPieces extends SimplePreparableReloadListener<Set<Configure
          StructurePiecesBuilderExtender extender = (StructurePiecesBuilderExtender)this.builder;
          extender.removePiece(piece.instance);
          this.pieceDependents.removeAll(piece);
-         this.configuredPieceCounts.put(piece.definition, this.configuredPieceCounts.get(piece.definition) - 1);
+         this.pieceDependents.values().removeIf(dependent -> dependent == piece);
+         this.configuredPieceCounts.computeIfPresent(piece.definition, (k, v) -> Math.max(0, v - 1));
          this.piecesByZone.forEach((zone, list) -> list.removeIf(placed -> placed.instance == piece.instance));
       }
 

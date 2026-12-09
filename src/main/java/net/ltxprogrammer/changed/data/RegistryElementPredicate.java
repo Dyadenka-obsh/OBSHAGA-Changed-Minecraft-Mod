@@ -13,9 +13,26 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 public abstract class RegistryElementPredicate<T> implements Predicate<T> {
     protected final Registry<T> registry;
+    protected final ResourceKey<? extends Registry<T>> registryKey;
 
     protected RegistryElementPredicate(Registry<T> registry) {
         this.registry = registry;
+        this.registryKey = registry != null ? registry.key() : null;
+    }
+
+    protected RegistryElementPredicate(ResourceKey<? extends Registry<T>> registryKey) {
+        this.registry = null;
+        this.registryKey = registryKey;
+    }
+
+    protected Registry<T> resolveRegistry() {
+        if (this.registry != null) {
+            return this.registry;
+        }
+        if (this.registryKey != null && ServerLifecycleHooks.getCurrentServer() != null) {
+            return ServerLifecycleHooks.getCurrentServer().registryAccess().registryOrThrow(this.registryKey);
+        }
+        throw new IllegalStateException("Registry not available for key: " + this.registryKey);
     }
 
     public abstract boolean testHolder(Holder<T> holder);
@@ -26,7 +43,7 @@ public abstract class RegistryElementPredicate<T> implements Predicate<T> {
     public abstract void throwIfMissing();
 
     public Stream<T> getValues() {
-        return this.registry.stream().filter(this);
+        return this.resolveRegistry().stream().filter(this);
     }
 
     public static <T> RegistryElementPredicate<T> parseString(Registry<T> registry, String string) {
@@ -41,6 +58,18 @@ public abstract class RegistryElementPredicate<T> implements Predicate<T> {
         }
     }
 
+    public static <T> RegistryElementPredicate<T> parseString(ResourceKey<? extends Registry<T>> registryKey, String string) {
+        if (string.isEmpty()) {
+            return new RegistryElementPredicate.AllSpec<>(registryKey);
+        } else if (string.startsWith("#")) {
+            return new RegistryElementPredicate.TagSpec<>(registryKey, ResourceLocation.parse(string.substring(1)));
+        } else {
+            return string.startsWith("@")
+                ? new RegistryElementPredicate.NamespaceSpec<>(registryKey, string.substring(1))
+                : new RegistryElementPredicate.FullNameSpec<>(registryKey, ResourceLocation.parse(string));
+        }
+    }
+
     public static <T> RegistryElementPredicate<T> forAll(Registry<T> registry) {
         return new RegistryElementPredicate.AllSpec<>(registry);
     }
@@ -51,6 +80,10 @@ public abstract class RegistryElementPredicate<T> implements Predicate<T> {
 
     public static <T> RegistryElementPredicate<T> forTag(Registry<T> registry, TagKey<T> tag) {
         return new RegistryElementPredicate.TagSpec<>(registry, tag);
+    }
+
+    public static <T> RegistryElementPredicate<T> forTag(ResourceKey<? extends Registry<T>> registryKey, TagKey<T> tag) {
+        return new RegistryElementPredicate.TagSpec<>(registryKey, tag);
     }
 
     public static <T> RegistryElementPredicate<T> forNamespace(Registry<T> registry, String string) {
@@ -89,19 +122,13 @@ public abstract class RegistryElementPredicate<T> implements Predicate<T> {
     }
 
     public static <T> RegistryElementPredicate<T> forAll(ResourceKey<? extends Registry<T>> registryKey) {
-        Registry<T> reg = ServerLifecycleHooks.getCurrentServer() != null
-            ? ServerLifecycleHooks.getCurrentServer().registryAccess().registryOrThrow(registryKey)
-            : null;
-        return new RegistryElementPredicate.AllSpec<>(reg);
+        return new RegistryElementPredicate.AllSpec<>(registryKey);
     }
 
     public static <T> Codec<RegistryElementPredicate<T>> codec(ResourceKey<? extends Registry<T>> registryKey) {
         return Codec.STRING.comapFlatMap(string -> {
             try {
-                Registry<T> reg = ServerLifecycleHooks.getCurrentServer() != null
-                    ? ServerLifecycleHooks.getCurrentServer().registryAccess().registryOrThrow(registryKey)
-                    : null;
-                return DataResult.success(parseString(reg, string));
+                return DataResult.success(parseString(registryKey, string));
             } catch (Exception e) {
                 return DataResult.error(e::getMessage);
             }
@@ -121,6 +148,10 @@ public abstract class RegistryElementPredicate<T> implements Predicate<T> {
     protected static class AllSpec<T> extends RegistryElementPredicate<T> {
         protected AllSpec(Registry<T> registry) {
             super(registry);
+        }
+
+        protected AllSpec(ResourceKey<? extends Registry<T>> registryKey) {
+            super(registryKey);
         }
 
         @Override
@@ -151,9 +182,14 @@ public abstract class RegistryElementPredicate<T> implements Predicate<T> {
             this.id = id;
         }
 
+        public FullNameSpec(ResourceKey<? extends Registry<T>> registryKey, ResourceLocation id) {
+            super(registryKey);
+            this.id = id;
+        }
+
         @Override
         public boolean test(T t) {
-            return this.id.equals(this.registry.getKey(t));
+            return this.id.equals(this.resolveRegistry().getKey(t));
         }
 
         @Override
@@ -163,7 +199,7 @@ public abstract class RegistryElementPredicate<T> implements Predicate<T> {
 
         @Override
         public void throwIfMissing() {
-            this.registry.getHolder(this.id).orElseThrow(() -> new IllegalArgumentException("Full registry object name not present in registry"));
+            this.resolveRegistry().getHolder(this.id).orElseThrow(() -> new IllegalArgumentException("Full registry object name not present in registry"));
         }
 
         @Override
@@ -180,9 +216,14 @@ public abstract class RegistryElementPredicate<T> implements Predicate<T> {
             this.namespace = namespace;
         }
 
+        public NamespaceSpec(ResourceKey<? extends Registry<T>> registryKey, String namespace) {
+            super(registryKey);
+            this.namespace = namespace;
+        }
+
         @Override
         public boolean test(T t) {
-            ResourceLocation regName = this.registry.getKey(t);
+            ResourceLocation regName = this.resolveRegistry().getKey(t);
             return regName != null && regName.getNamespace().equals(this.namespace);
         }
 
@@ -209,14 +250,24 @@ public abstract class RegistryElementPredicate<T> implements Predicate<T> {
             this.tag = TagKey.create(registry.key(), tag);
         }
 
+        public TagSpec(ResourceKey<? extends Registry<T>> registryKey, ResourceLocation tag) {
+            super(registryKey);
+            this.tag = TagKey.create(registryKey, tag);
+        }
+
         public TagSpec(Registry<T> registry, TagKey<T> tag) {
             super(registry);
             this.tag = tag;
         }
 
+        public TagSpec(ResourceKey<? extends Registry<T>> registryKey, TagKey<T> tag) {
+            super(registryKey);
+            this.tag = tag;
+        }
+
         @Override
         public boolean test(T t) {
-            return this.registry.wrapAsHolder(t).is(this.tag);
+            return this.resolveRegistry().wrapAsHolder(t).is(this.tag);
         }
 
         @Override

@@ -36,11 +36,7 @@ public class Zone {
          name,
          unique,
          minimumLength,
-         RegistryElementPredicate.forAll(
-            ServerLifecycleHooks.getCurrentServer() != null
-               ? ServerLifecycleHooks.getCurrentServer().registryAccess().registryOrThrow(Registries.BIOME)
-               : null
-         )
+         RegistryElementPredicate.forAll(Registries.BIOME)
       );
    }
 
@@ -49,12 +45,7 @@ public class Zone {
          name,
          unique,
          minimumLength,
-         RegistryElementPredicate.forTag(
-            ServerLifecycleHooks.getCurrentServer() != null
-               ? ServerLifecycleHooks.getCurrentServer().registryAccess().registryOrThrow(Registries.BIOME)
-               : null,
-            biomeTag
-         )
+         RegistryElementPredicate.forTag(Registries.BIOME, biomeTag)
       );
    }
 

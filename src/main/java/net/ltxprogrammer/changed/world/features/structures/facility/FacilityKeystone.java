@@ -57,7 +57,7 @@ public class FacilityKeystone extends StructurePiece {
             .getOrThrow())
          .getFirst();
       this.piecesByZone = ((Pair<Map<Zone, List<FacilityKeystone.PieceEntry>>, ?>)PIECES_BY_ZONE_CODEC.decode(NbtOps.INSTANCE, tag.get("piecesByZone"))
-            .getOrThrow())
+            .getPartialOrThrow())
          .getFirst();
    }
 
